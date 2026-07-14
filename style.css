@@ -1,0 +1,492 @@
+/* Mengatur font dan mencegah layar HP tergulir (scroll) saat main */
+body {
+    /* Hapus background linear-gradient yang lama, ganti dengan gambar */
+    background-image: url('assets/bg-menu.jpg'); /* Pastikan nama dan ekstensi file sesuai */
+    background-size: cover; /* Memastikan gambar menutupi seluruh layar */
+    background-position: center; /* Memosisikan gambar di tengah */
+    background-repeat: no-repeat; /* Mencegah gambar berulang */
+    background-attachment: fixed;
+    
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    touch-action: none;
+    
+    animation: gradientMove 10s ease infinite; /* Animasi bergerak perlahan */
+    
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    touch-action: none;
+    /* Latar belakang utama */
+    
+}
+
+/* Kontainer bintang */
+.stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Agar berada di belakang menu */
+    overflow: hidden;
+}
+
+/* Efek Bintang Jatuh */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(110vh) translateX(50px); opacity: 0; }
+}
+
+/* Kunci animasi pergerakan warna latar belakang */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.game-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Efek Kaca Transparan untuk UI */
+.ui-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px 30px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.score-box span {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #00f3ff;
+}
+
+#score {
+  font-size: 28px;
+  font-weight: bold;
+  text-shadow: 0 0 10px #00f3ff;
+}
+
+/* Tampilan Papan Tetris */
+.canvas-container {
+    
+    position: relative;
+    
+    width: 324px;
+    height: 644px;
+    
+    display: inline-block;
+    
+    padding: 2px;
+    
+    margin: auto;
+    
+    border-radius: 10px;
+    
+    overflow: hidden;
+    
+    background:
+        linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55)),
+        url("assets/background/space_bg.png");
+    
+    background-size: cover;
+    
+    background-position: center;
+    
+    box-shadow:
+        0 0 25px rgba(0, 243, 255, .45),
+        0 0 45px rgba(255, 0, 255, .30);
+}
+
+canvas {
+    display: block;
+    background: transparent;
+    border-radius: 8px;
+}
+
+.controls-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+/* --- TAMPILAN MENU UTAMA MODERN --- */
+
+.hidden {
+    display: none !important;
+}
+
+/* Animasi saat menu muncul */
+@keyframes slideUpFade {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Animasi lampu neon berdenyut pada judul */
+@keyframes pulseGlow {
+    0% { text-shadow: 0 0 10px #ff00ff, 0 0 20px #00f3ff; }
+    100% { text-shadow: 0 0 20px #ff00ff, 0 0 40px #00f3ff, 0 0 60px #ff00ff; }
+}
+
+.menu-panel {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01));
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 40px 30px;
+    width: 260px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.game-title {
+    font-size: 42px;
+    font-weight: 900;
+    margin: 0;
+    color: #ffffff;
+    letter-spacing: 4px;
+    animation: pulseGlow 1.5s infinite alternate;
+}
+
+.game-subtitle {
+    font-size: 13px;
+    color: #00f3ff;
+    margin-top: 5px;
+    margin-bottom: 35px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.menu-btn {
+    background: linear-gradient(90deg, rgba(0, 243, 255, 0.1), rgba(255, 0, 255, 0.1));
+    color: #fff;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 50px; /* Membuat tombol berbentuk kapsul (oval) */
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px; /* Jarak antara ikon dan teks */
+}
+
+/* Desain khusus untuk tombol utama (Play) */
+.menu-btn.primary {
+    background: linear-gradient(90deg, #00f3ff, #ff00ff);
+    color: #000;
+    border: none;
+    box-shadow: 0 4px 15px rgba(255, 0, 255, 0.4);
+}
+
+/* Efek saat tombol ditekan di layar sentuh */
+.menu-btn:active {
+    transform: scale(0.92);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+    background: rgba(0, 243, 255, 0.3);
+}
+
+.version-text {
+    margin-top: 30px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+}
+/* Judul khusus di dalam panel agar tidak kepanjangan */
+.panel-title {
+    font-size: 20px;
+    color: #00f3ff;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    text-shadow: 0 0 5px #00f3ff;
+    word-wrap: break-word;
+    /* Agar teks turun ke bawah jika terlalu panjang */
+}
+/* Memastikan canvas tampil rapi dan di tengah */
+#tetris {
+    display: block;
+    width: 320px;
+    height: 640px;
+    margin: 0;
+    background: transparent;
+    border: none;
+}
+#pause-icon {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    
+    width: 48px;
+    height: 48px;
+    
+    border-radius: 50%;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    font-size: 24px;
+    cursor: pointer;
+    
+    background: rgba(255, 255, 255, .15);
+    
+    backdrop-filter: blur(10px);
+    
+    border: 2px solid rgba(255, 255, 255, .25);
+    
+    color: #ffffff;
+    
+    transition: .25s;
+    
+    user-select: none;
+    
+    z-index: 100;
+}
+#pause-icon:hover {
+    
+    transform: scale(1.08);
+    
+    background: rgba(255, 255, 255, .25);
+    
+}
+#pause-icon:active {
+    
+    transform: scale(.93);
+    
+}
+#pause-menu {
+    
+    position: absolute;
+    
+    top: 0;
+    left: 0;
+    
+    width: 100%;
+    height: 100%;
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    justify-content: center;
+    
+    align-items: center;
+    
+    background: rgba(0, 0, 0, .65);
+    
+    z-index: 999;
+    
+}
+#pause-menu h2 {
+    
+    color: white;
+    
+    font-size: 40px;
+    
+    margin-bottom: 30px;
+    
+    letter-spacing: 4px;
+    
+}
+#pause-menu button {
+    
+    width: 220px;
+    
+    padding: 15px;
+    
+    margin: 10px;
+    
+    font-size: 22px;
+    
+    border: none;
+    
+    border-radius: 15px;
+    
+    cursor: pointer;
+    
+}
+#game-ui {
+    
+    position: relative;
+    
+}
+.canvas-container {
+    position: relative;
+}
+
+.game-background {
+    
+    position: absolute;
+    
+    top: 0;
+    left: 0;
+    
+    width: 100%;
+    height: 100%;
+    
+    background: url("assets/background/space_bg.png") center center;
+    
+    background-size: cover;
+    
+    opacity: 0.70;
+    
+    border-radius: 8px;
+    
+    z-index: 0;
+    
+}
+
+#tetris {
+    
+    position: relative;
+    
+    z-index: 1;
+    
+    background: transparent;
+    
+}
+.studio-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 15px;
+
+    text-transform: uppercase;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+
+    animation: logoPulse 2s ease-in-out infinite;
+}
+
+.studio-title span:first-child {
+    font-size: 10px;
+    letter-spacing: 5px;
+
+    color: #00e5ff;
+
+    text-shadow:
+        0 0 5px #00e5ff,
+        0 0 10px #00e5ff,
+        0 0 20px #00e5ff,
+        0 0 35px #00e5ff;
+}
+
+@keyframes logoPulse {
+
+    0%,100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+        filter: brightness(1.3);
+    }
+
+}
+#gameover-menu {
+    
+    position: absolute;
+    
+    top: 0;
+    left: 0;
+    
+    width: 100%;
+    height: 100%;
+    
+    display: flex;
+    
+    flex-direction: column;
+    
+    justify-content: center;
+    
+    align-items: center;
+    
+    background: rgba(0, 0, 0, .82);
+    
+    z-index: 1000;
+    
+}
+
+#gameover-menu h2 {
+    
+    color: #ff3b3b;
+    
+    font-size: 42px;
+    
+    margin-bottom: 15px;
+    
+    text-shadow:
+        0 0 10px #ff3b3b,
+        0 0 20px #ff3b3b,
+        0 0 40px #ff0000;
+    
+}
+
+#gameover-menu p {
+    
+    color: white;
+    
+    font-size: 22px;
+    
+    margin-bottom: 30px;
+    
+}
+
+#gameover-menu button {
+    
+    width: 220px;
+    
+    padding: 15px;
+    
+    margin: 10px;
+    
+    font-size: 20px;
+    
+    border: none;
+    
+    border-radius: 15px;
+    
+    cursor: pointer;
+    
+}

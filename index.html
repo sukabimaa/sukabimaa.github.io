@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Tetris</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Tambahkan ini tepat setelah tag <body> -->
+    <div class="stars-container"></div>
+
+    <div class="game-wrapper">
+        <!-- ... konten menu utama kamu ... -->
+    </div>
+    <!-- LAYAR ABOUT -->
+<div id="about-panel" class="menu-panel hidden">
+    <h2 class="game-title">ABOUT</h2>
+    <p style="color: white; font-size: 14px;">
+        Neon Tetris v1.0<br>
+        Dibuat khusus untuk kamu.<br><br>
+        Nikmati pengalaman bermain retro dengan nuansa modern!
+        <br><br>
+By 
+<br>
+        SUKABIMA
+        <br><br>
+        Rival Arahman
+    </p>
+    <button class="menu-btn" onclick="closePanel('about-panel')">Kembali</button>
+</div>
+<!-- LAYAR PENGATURAN -->
+<div id="settings-panel" class="menu-panel hidden">
+    <!-- Ubah dari class="game-title" menjadi class="panel-title" -->
+<h2 class="panel-title">PENGATURAN</h2>
+    <div class="menu-buttons">
+        <button id="sound-btn" class="menu-btn" onclick="toggleSound()">
+    Musik : ON
+</button>
+        <button class="menu-btn" onclick="closePanel('settings-panel')">Kembali</button>
+    </div>
+</div>
+<!-- LAYAR LEADERBOARD -->
+<div id="leaderboard-panel" class="menu-panel hidden">
+    <h2 class="game-title">RANKING</h2>
+    <div id="score-list" style="margin:20px 0; color:#fff; font-family:monospace;">
+</div>
+    <button class="menu-btn" onclick="closePanel('leaderboard-panel')">Kembali</button>
+</div>
+
+    <!-- ... -->
+</body>
+
+    <div class="game-wrapper">
+        
+        <!-- LAYAR CONTINUE -->
+<div id="continue-panel" class="menu-panel hidden">
+    <h2 class="panel-title">LANJUTKAN</h2>
+    <p style="color: #fff; font-size: 14px; margin-bottom: 20px;">
+        Tidak ada progres tersimpan saat ini.
+    </p>
+    <button class="menu-btn" onclick="closePanel('continue-panel')">Kembali</button>
+</div>
+        
+        <div id="name-panel" class="menu-panel hidden">
+
+    <h2 class="panel-title">SELAMAT DATANG DI GAME TETRIS PRO <br><br>SUKABIMA </h2>
+
+    <p style="color:white;margin-bottom:15px;">
+        Masukkan Nama Pemain
+    </p>
+
+    <input
+        id="player-name"
+        type="text"
+        maxlength="12"
+        placeholder="Nama..."
+        class="name-input">
+
+    <button class="menu-btn primary" onclick="savePlayerName()">
+        ▶ Mulai
+    </button>
+
+</div>
+        
+                <!-- LAYAR MENU UTAMA -->
+        <div id="main-menu" class="menu-panel">
+    
+    <div class="studio-title">
+    <span>SUKABIMA</span>
+</div>
+    
+    <h1 class="game-title">TETRIS</h1>
+            <div class="game-subtitle">Neon Edition</div>
+            
+            <div class="menu-buttons">
+                <!-- Tombol Play diberi kelas khusus 'primary' agar paling menonjol -->
+                <button class="menu-btn primary" onclick="startGame()">▶ Play</button>
+                <button class="menu-btn" onclick="continueGame()">⟳ Continue</button>
+                <button class="menu-btn" onclick="showLeaderboard()">🏆 Leaderboard</button>
+                <button class="menu-btn" onclick="showSettings()">⚙ Pengaturan</button>
+                <button class="menu-btn" onclick="showAbout()">ⓘ About</button>
+            </div>
+            
+            <div class="version-text">v1.0.0</div>
+        </div>
+
+        <!-- LAYAR PERMAINAN (Disembunyikan pada awalnya) -->
+        <div id="game-ui" class="hidden">
+            <div class="ui-panel">
+                <div class="score-box">
+                    <span>SCORE</span>
+                    <div id="score">0</div>
+                </div>
+            </div>
+            
+           <div class="canvas-container">
+    
+    <canvas id="tetris"></canvas>
+    
+    <div id="pause-icon" onclick="pauseGame()">
+        ⏸
+    </div>
+    
+</div>
+<div id="pause-menu" class="hidden">
+    
+    <h2>PAUSED</h2>
+    
+    <button onclick="pauseGame()">
+        ▶ Resume
+    </button>
+    
+    <button onclick="restartGame()">
+        🔄 Restart
+    </button>
+    
+    <button onclick="backToMenu()">
+        🏠 Main Menu
+    </button>
+    
+</div>
+<div id="gameover-menu" class="hidden">
+    
+    <h2>GAME OVER</h2>
+    
+    <p>
+        Score :
+        <span id="gameover-score">0</span>
+    </p>
+    
+    <button onclick="restartGame()">
+        🔄 Play Again
+    </button>
+    
+    <button onclick="backToMenu()">
+        🏠 Main Menu
+    </button>
+    
+</div>
+            
+            <div class="controls-hint">
+                Tap: Putar | Swipe Kiri/Kanan: Geser | Swipe Bawah: Turun
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
