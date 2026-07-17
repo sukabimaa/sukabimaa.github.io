@@ -113,6 +113,32 @@ By
 <button class="menu-btn" onclick="window.location.href='privacy.html'">🔒 Privacy Policy</button>
 
 <button class="menu-btn" onclick="window.location.href='contact.html'">📞 Contact</button>
+
+                <!-- ================= SISIPAN TOMBOL EXIT GLOW PINK BERFUNGSI NORMAL ================= -->
+                <button class="menu-btn" onclick="keluarGame()" style="
+                    margin-top: 15px;
+                    background: transparent;
+                    color: #ff0055;
+                    border: 2px solid #ff0055;
+                    box-shadow: 0 0 10px #ff0055, inset 0 0 5px #ff0055;
+                    text-shadow: 0 0 5px #ff0055;
+                    font-weight: bold;
+                    letter-spacing: 1px;
+                    transition: all 0.3s ease;
+                ">
+                    🚪 EXIT GAME
+                </button>
+
+                <script>
+                    function keluarGame() {
+                        if (window.AndroidInterface && typeof window.AndroidInterface.exitApp === 'function') {
+                            window.AndroidInterface.exitApp();
+                        } else {
+                            alert("Tombol Berfungsi! Sistem siap menutup total saat dijalankan di HP.");
+                        }
+                    }
+                </script>
+                <!-- =================================================================================== -->
             </div>
             
             <div class="version-text">v1.0.0</div>
